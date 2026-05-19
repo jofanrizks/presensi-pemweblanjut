@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('presensis', function (Blueprint $table) {
+
+        $table->uuid('id')->primary();
+
+        $table->uuid('user_id');
+
+        $table->date('tanggal');
+
+        $table->time('jam_masuk')->nullable();
+
+        $table->time('jam_keluar')->nullable();
+
+        $table->string('foto_checkin')->nullable();
+
+        $table->string('foto_checkout')->nullable();
+
+        $table->enum('status', [
+            'hadir',
+            'izin',
+            'sakit',
+            'alpha'
+        ])->default('hadir');
+
+        $table->timestamps();
+
+        $table->foreign('user_id')
+            ->references('id')
+            ->on('users')
+            ->onDelete('cascade');
+    });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('presensi');
+    }
+};

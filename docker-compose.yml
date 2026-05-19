@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: projek_laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: root
+    ports:
+      - "3333:3306"   # hanya kalau mau akses dari host
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
